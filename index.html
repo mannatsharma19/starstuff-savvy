@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>COSMOS HQ</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+    <canvas id="starfield"></canvas>
+
+    <div class="background-overlay"></div>
+
+    <div class="container">
+
+        <!-- HERO -->
+
+        <header class="hero">
+
+            <h1 class="logo">
+                STARSTUFF SAVVY
+            </h1>
+
+            <p class="tagline">
+                a glimpse into the cosmos
+            </p>
+
+        </header>
+
+        <!-- NAVIGATION -->
+
+        <nav class="nav-tabs">
+
+            <button class="nav-tab active" onclick="switchTab('home', event)">
+                Cosmic Atlas
+            </button>
+
+            <button class="nav-tab" onclick="switchTab('planets', event)">
+                Planets
+            </button>
+
+            <button class="nav-tab" onclick="switchTab('quiz', event)">
+                Quiz
+            </button>
+
+            <button class="nav-tab" onclick="switchTab('news', event)">
+                News
+            </button>
+
+            <button class="nav-tab" onclick="switchTab('simulation', event)">
+                Simulations
+            </button>
+
+        </nav>
+
+        <!-- HOME -->
+
+        <section id="home" class="tab-content active">
+
+            <div class="hero-banner">
+
+                <div class="hero-banner-content">
+
+                    <span class="hero-label">
+                        TODAY'S COSMIC OBJECT
+                    </span>
+
+                    <h2 id="heroObjectName">
+                        Sagittarius A*
+                    </h2>
+
+                    <p id="heroObjectDesc">
+                        The supermassive black hole at the center of the Milky Way galaxy.
+                    </p>
+
+                    <button class="primary-btn" onclick="randomHeroObject()">
+                        Discover Another Object
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div class="section-heading">
+                Cosmic Atlas
+            </div>
+
+            <div class="cosmic-grid" id="cosmicGrid"></div>
+
+        </section>
+
+        <!-- PLANETS -->
+
+        <section id="planets" class="tab-content">
+
+            <div class="section-heading">
+                Planetary Comparison Lab
+            </div>
+
+            <div class="comparison-card glass-card">
+
+                <div class="planet-selector">
+
+                    <button class="planet-pill active"
+                        onclick="comparePlanet('Mercury', event)">
+                        Mercury
+                    </button>
+
+                    <button class="planet-pill"
+                        onclick="comparePlanet('Venus', event)">
+                        Venus
+                    </button>
+
+                    <button class="planet-pill"
+                        onclick="comparePlanet('Mars', event)">
+                        Mars
+                    </button>
+
+                    <button class="planet-pill"
+                        onclick="comparePlanet('Jupiter', event)">
+                        Jupiter
+                    </button>
+
+                    <button class="planet-pill"
+                        onclick="comparePlanet('Saturn', event)">
+                        Saturn
+                    </button>
+
+                    <button class="planet-pill"
+                        onclick="comparePlanet('Uranus', event)">
+                        Uranus
+                    </button>
+
+                    <button class="planet-pill"
+                        onclick="comparePlanet('Neptune', event)">
+                        Neptune
+                    </button>
+
+                    <button class="planet-pill pluto"
+                        onclick="comparePlanet('Pluto', event)">
+                        (Pluto)
+                    </button>
+
+                </div>
+
+                <div class="comparison-display" id="comparisonDisplay"></div>
+
+            </div>
+
+        </section>
+
+        <!-- QUIZ -->
+
+        <section id="quiz" class="tab-content">
+
+            <div class="section-heading">
+                Constellation Quiz
+            </div>
+
+            <div class="quiz-card glass-card">
+
+                <div class="quiz-scoreboard">
+
+                    <div class="score-box">
+                        <h3 id="scoreValue">0</h3>
+                        <p>Score</p>
+                    </div>
+
+                    <div class="score-box">
+                        <h3 id="questionNumber">1</h3>
+                        <p>Question</p>
+                    </div>
+
+                    <div class="score-box">
+                        <h3 id="streakValue">0</h3>
+                        <p>Streak</p>
+                    </div>
+
+                </div>
+
+                <div class="quiz-image" id="quizImage"></div>
+
+                <div class="quiz-question" id="quizQuestion"></div>
+
+                <div class="quiz-options" id="quizOptions"></div>
+
+                <div class="quiz-result" id="quizResult"></div>
+
+                <button class="primary-btn"
+                    id="nextBtn"
+                    onclick="loadNextQuestion()"
+                    style="display:none;">
+                    Next Question
+                </button>
+
+            </div>
+
+        </section>
+
+        <!-- NEWS -->
+
+        <section id="news" class="tab-content">
+
+            <div class="section-heading">
+                Space News Feed
+            </div>
+
+            <div class="news-controls">
+
+                <input
+                    type="text"
+                    id="newsFilter"
+                    class="search-input"
+                    placeholder="Search cosmic news..."
+                    onkeyup="filterNews()"
+                >
+
+                <button class="primary-btn" onclick="loadNews()">
+                    Refresh
+                </button>
+
+            </div>
+
+            <div class="news-grid" id="newsGrid"></div>
+
+        </section>
+
+        <!-- SIMULATIONS -->
+
+        <section id="simulation" class="tab-content">
+
+            <div class="section-heading">
+                Cosmic Simulations
+            </div>
+
+            <div class="simulation-grid">
+
+                <!-- GRAVITY -->
+
+                <div class="simulation-card glass-card">
+
+                    <h2>
+                        Planetary Gravity
+                    </h2>
+
+                    <label class="sim-label">
+                        Your Earth Weight (kg)
+                    </label>
+
+                    <input
+                        type="number"
+                        id="earthWeight"
+                        class="form-input"
+                        value="55"
+                        oninput="calculateWeight()"
+                    >
+
+                    <div id="weightResults"></div>
+
+                </div>
+
+                <!-- BLACK HOLE -->
+
+                <div class="simulation-card glass-card black-hole-card">
+
+                    <h2>
+                        Black Hole Simulator
+                    </h2>
+
+                    <label class="sim-label">
+                        Black Hole Mass (Solar Masses)
+                    </label>
+
+                    <input
+                        type="number"
+                        id="blackHoleMass"
+                        class="form-input"
+                        value="4"
+                        oninput="simulateBlackHole()"
+                    >
+
+                    <div id="blackHoleResults"></div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
