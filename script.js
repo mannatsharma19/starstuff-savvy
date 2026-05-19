@@ -65,7 +65,7 @@ const cosmicObjects = [
         name: 'Event Horizon',
         image: 'https://plus.unsplash.com/premium_photo-1679347999466-2f498e8da7cb?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NXx8ZXZlbnQlMjBob3Jpem9ufGVufDB8fDB8fHww',
         description: 'A boundary in spacetime beyond which no signal can ever reach a given observe.',
-        link: 'https://en.wikipedia.org/wiki/Dark_matter'
+        link: 'https://en.wikipedia.org/wiki/Event_horizon'
     },
 
     {
